@@ -45,13 +45,13 @@ Only on CSS
 
 ## Download and installation instructions
 
-Please import the schema under the name (gorgon). You should have a gorgon schema after that. If you don't want to import the schema you have the scripts of creation (one to create the structure and the second one to populate the database).
+Please **import the schema** under the name (gorgon). You should have a gorgon schema after that. If you don't want to import the schema you have the scripts of creation (one to create the structure and the second one to populate the database).
  
 Then open a sql page and type:
  
-Select Gorgon.install_dblink(); -- do not do a set search_path, the dblink package should be installed first. 
+**Select Gorgon.install_dblink();** -- do not do a set search_path, the dblink package should be installed first. 
 
-set search_path=gorgon;
+**set search_path=gorgon;**
 
 Then select the servers table and select the option view data / view all rows
 Then edit in order to have the IP address of one or several server you have on site.
@@ -65,7 +65,7 @@ Be sure to put 1 in the active column, in front of the one you want to run again
  
 Then go to the sql page and type:
  
-Select process_servers();
+**Select process_servers();**
  
 Then you have all the results in the table schema_metrics. 
 
@@ -75,30 +75,30 @@ Execution of the gathering process
 -- Run the control on a dedicated server and dedicated set of schemas
 select process_server_schema(11,'myApplication_%');
 
-Other options
+### Other options
 -- Activate a group of servers
-select activeServer ('%mainframe%');
+**select activeServer ('%mainframe%');**
 
 -- Clean up the database
-select cleanup();
+**select cleanup();**
 
 -- Deactivate all controls
-update metrics set active = false;
+**update metrics set active = false;**
 
 -- Activate only control against Local Bases and Management Bases
-update metrics set active = true where metric_scope in ( 'L', 'M');
+**update metrics set active = true where metric_scope in ( 'L', 'M');**
 
 -- Deactivate only control against Central Bases
-update metrics set active = false where metric_scope = 'C' ;
+**update metrics set active = false where metric_scope = 'C' ;**
 
 -- Activate a specific control
-update metrics set active = false where metric_id = 350;
+**update metrics set active = false where metric_id = 350;**
 
 -- Run the control on all servers
-select process_servers();
+**select process_servers();**
 
 -- Optional Level: Run the control on a dedicated server
-select process_server(11);
+**select process_server(11);**
 
 
 Please see:  [Extension Link Installation](http://doc.castsoftware.com/display/DOCEXT/Extension+download+and+installation)
