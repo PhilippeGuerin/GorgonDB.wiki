@@ -1,5 +1,8 @@
 # Gorgon DB
-Module to perform implementation review. Process of review can be launch on n servers, 1 server or 1 instance of CAST. Module provide recommendation to setup the platform in order to optimize the output of CAST AIP.
+This tool aims to gather technical information in order to automate AIP implementation review.
+The is based on an extraction from MNGT, Central and Local schemas.
+Scope of extraction can be filtered : n CSS servers, 1 CSS server or 1 triplet.
+Once extracted, the technical content is used to provide *analysis configuration recommendations* in order obtain the best possible analysis results, based on existing standard environment profiles as well as custom extensions.
 
 ## What is new in this kit? 
 
@@ -35,19 +38,20 @@ Only SME should install this kit for now
 ## CAST AIP compatibility
 
 ### This extension is compatible with:
-CAST AIP >7.6.x to CAST AIP 8.2
+CAST AIP 7.3.6 to CAST AIP 8.2.x
 
 ### Supported DBMS servers
-Only on CSS 
+Only on CSS 2.0
 
 ## Bug Fix List
 * None so far
 
 ## Download and installation instructions
 
-Please **import the schema** under the name (gorgon). You should have a gorgon schema after that. If you don't want to import the schema you have the scripts of creation (one to create the structure and the second one to populate the database).
+Please **import the schema** under the name (gorgon). You should have a gorgon schema after that.
+If you don't want to import the schema you have creation scripts (one to create the structure and the second one to populate the database).
  
-Then open a sql page and type:
+Then open a SQL query window from pgAdmin and type:
  
 **Select Gorgon.install_dblink();** -- do not do a set search_path, the dblink package should be installed first. 
 
