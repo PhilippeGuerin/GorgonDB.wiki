@@ -7,6 +7,7 @@ Once extracted, the technical content is used to provide *analysis configuration
 ## What is new in this kit? 
 
 Addition of few controls:
+* List of annotation
 * Analysis Configuration: You should use the Extension JAX RS
 * Analysis Configuration: You should use the Extension Spring MVC
 * Analysis Configuration: You should use the Extension for iBatis and Mybatis
@@ -29,8 +30,6 @@ Addition of few controls:
 * Analysis Configuration: Be sure to select the option yes for JSF - Presence of XHTML
 * Analysis Configuration: Be sure to select the option yes for JSF - Presence of faces-config file
 * Analysis Configuration: Be sure to select the option yes for JSF - Presence of JSF annotations
-
-## Coming next:
 * Analysis Configuration: Be sure to select the option yes for CDI - Presence of CDI annotations
 * Analysis Configuration: Be sure to select the option yes for struts
 * Analysis Configuration: Be sure to select the option yes for Log4J
@@ -41,6 +40,8 @@ Addition of few controls:
 * Analysis Configuration: Method to consider as part of a parametrization with a no link option (Logger)
 * Analysis Configuration: Spring Bean not resolved in the method
 * Analysis Configuration: Java class which call object via DLL - Please investigate
+* Analysis Configuration: Oracle Tables used for logs on materialized views or explain plan should not be analyzed 
+* Analysis Configuration: Oracle Tables NOT used by the application, be sure those are part of the scope
 
 
 ## What this extension contains?
