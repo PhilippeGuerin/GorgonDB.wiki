@@ -30,7 +30,7 @@ Addition of few controls:
 * Analysis Configuration: Be sure to select the option yes for JSF - Presence of faces-config file
 * Analysis Configuration: Be sure to select the option yes for JSF - Presence of JSF annotations
 
-##Coming next:
+## Coming next:
 * Analysis Configuration: Be sure to select the option yes for CDI - Presence of CDI annotations
 * Analysis Configuration: Be sure to select the option yes for struts
 * Analysis Configuration: Be sure to select the option yes for Log4J
