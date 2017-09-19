@@ -57,8 +57,11 @@ Only on CSS 2.0
 # Download and installation instructions
 ## Step 1: Restore the Gorgon database
 Using ‘PGAdminIII’, select your Postgres database, and select ‘Restore’
+
 ![](GorgonDB/1.png)
+
 ![](GorgonDB/2.png)
+
 Please ’Restore’ the schema under the name (gorgon). You should have a gorgon schema after that. 
 If you don't want to import the schema there are Gorgon DB creation scripts (one to create the structure and the second one to populate the database).
  
@@ -78,17 +81,22 @@ To enable your Postgres server to be scanned by Gorgon, run the following SQL:
 INSERT INTO servers (server_id, server_name, connection_string, active, last_computed) VALUES (<Server ID>, '<IP Address of Postgres Server>’, 
 'hostaddr=<IP Address of Postgres Server> port=2280 dbname=postgres user=operator password=CastAIP', true, '2017-09-19 19:39:38.556');
 Where:
+
 <Server ID> is a unique integer that is given to the a server being scanned
+
 <IP Address of Postgres Server> is the IP Address of the server running Postgres.  Do not use Hostname or ‘Localhost’.  Always use IP Adress.
 
 For example, if Postgres is running on a server with an IP of 192.168.24.36 and you give the arbitrary unique server ID of 999, then the SQL would read:
+
 INSERT INTO servers (server_id, server_name, connection_string, active, last_computed) VALUES (999, ‘192.168.24.36’, 'hostaddr=192.168.53.36 port=2280 dbname=postgres user=operator password=CastAIP', true, '2017-09-19 19:39:38.556');
 
 Be sure to put 1 in the active column, in front of the server(s) that you want to run Gorgon against.  All of the other rows should be at 0.
 
 ## Step 4: Running Gorgon against a specific server / application(s)
 Note: All of the following commands are run in the Postgres SQL window and assume that the search path is setup as follows:
+
 set search_path=gorgon;
+
 Setup (activate / deactivate) the metrics for the Gorgon scan
 update metrics set active = false where metric_id not in (1000041); 
 
