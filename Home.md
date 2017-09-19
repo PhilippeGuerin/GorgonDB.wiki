@@ -4,66 +4,72 @@ The goal of this tool is to gather technical information on the application unde
 ## What is new in this kit?
 
 Addition of a few controls:
-•	List of annotation
-•	Analysis Configuration: You should use the Extension JAX RS
-•	Analysis Configuration: You should use the Extension Spring MVC
-•	Analysis Configuration: You should use the Extension for iBatis and Mybatis
-•	Analysis Configuration: You should use the Extension for HTML5
-•	Analysis Configuration: You should use the Extension for Entity Framework
-•	Analysis Configuration: You should use the Extension for WPF or Silverlight
-•	Analysis Configuration: You should check the version of the hibernate
-•	Analysis Configuration: Be sure to deploy Custom Environment Profile for XStream
-•	Analysis Configuration: Be sure to deploy Custom Environment Profile for TestNG
-•	Analysis Configuration: Be sure to deploy Custom Environment Profile for Mockito
-•	Analysis Configuration: Be sure to deploy Custom Environment Profile for JUnit
-•	Analysis Configuration: Be sure to deploy Custom Environment Profile for JSE org.w3c.dom
-•	Analysis Configuration: Be sure to deploy Custom Environment Profile for JBoss Seam
-•	Analysis Configuration: Be sure to deploy Custom Environment Profile for JAXB
-•	Analysis Configuration: Be sure to deploy Custom Environment Profile for JEE bean Validator (JSR 303)
-•	Analysis Configuration: Be sure to deploy Custom Environment Profile for EasyMock
-•	Analysis Configuration: Be sure to deploy Custom Environment Profile for SLF4J
-•	Analysis Configuration: Be sure to select the option yes for hibernate
-•	Analysis Configuration: Be sure to select the option yes for spring
-•	Analysis Configuration: Be sure to select the option yes for JSF - Presence of XHTML
-•	Analysis Configuration: Be sure to select the option yes for JSF - Presence of faces-config file
-•	Analysis Configuration: Be sure to select the option yes for JSF - Presence of JSF annotations
-•	Analysis Configuration: Be sure to select the option yes for CDI - Presence of CDI annotations
-•	Analysis Configuration: Be sure to select the option yes for struts
-•	Analysis Configuration: Be sure to select the option yes for Log4J
-•	Analysis Configuration: Be sure to select the option yes for Mx4J
-•	Analysis Configuration: Be sure to select the options for EJB
-•	Analysis Configuration: Be sure to select the option yes for Dom4J
-•	Analysis Configuration: Be sure to select the option yes for Common.logging
-•	Analysis Configuration: Method to consider as part of a parametrization with a no link option (Logger)
-•	Analysis Configuration: Spring Bean not resolved in the method
-•	Analysis Configuration: Java class which call object via DLL - Please investigate
-•	Analysis Configuration: Oracle Tables used for logs on materialized views or explain plan should not be analyzed
-•	Analysis Configuration: Oracle Tables NOT used by the application, be sure those are part of the scope
-What this extension contains?
-In what situation should you install this extension?
+* List of annotation
+* Analysis Configuration: You should use the Extension JAX RS
+* Analysis Configuration: You should use the Extension Spring MVC
+* Analysis Configuration: You should use the Extension for iBatis and Mybatis
+* Analysis Configuration: You should use the Extension for HTML5
+* Analysis Configuration: You should use the Extension for Entity Framework
+* Analysis Configuration: You should use the Extension for WPF or Silverlight
+* Analysis Configuration: You should check the version of the hibernate
+* Analysis Configuration: Be sure to deploy Custom Environment Profile for XStream
+* Analysis Configuration: Be sure to deploy Custom Environment Profile for TestNG
+* Analysis Configuration: Be sure to deploy Custom Environment Profile for Mockito
+* Analysis Configuration: Be sure to deploy Custom Environment Profile for JUnit
+* Analysis Configuration: Be sure to deploy Custom Environment Profile for JSE org.w3c.dom
+* Analysis Configuration: Be sure to deploy Custom Environment Profile for JBoss Seam
+* Analysis Configuration: Be sure to deploy Custom Environment Profile for JAXB
+* Analysis Configuration: Be sure to deploy Custom Environment Profile for JEE bean Validator (JSR 303)
+* Analysis Configuration: Be sure to deploy Custom Environment Profile for EasyMock
+* Analysis Configuration: Be sure to deploy Custom Environment Profile for SLF4J
+* Analysis Configuration: Be sure to select the option yes for hibernate
+* Analysis Configuration: Be sure to select the option yes for spring
+* Analysis Configuration: Be sure to select the option yes for JSF - Presence of XHTML
+* Analysis Configuration: Be sure to select the option yes for JSF - Presence of faces-config file
+* Analysis Configuration: Be sure to select the option yes for JSF - Presence of JSF annotations
+* Analysis Configuration: Be sure to select the option yes for CDI - Presence of CDI annotations
+* Analysis Configuration: Be sure to select the option yes for struts
+* Analysis Configuration: Be sure to select the option yes for Log4J
+* Analysis Configuration: Be sure to select the option yes for Mx4J
+* Analysis Configuration: Be sure to select the options for EJB
+* Analysis Configuration: Be sure to select the option yes for Dom4J
+* Analysis Configuration: Be sure to select the option yes for Common.logging
+* Analysis Configuration: Method to consider as part of a parametrization with a no link option (Logger)
+* Analysis Configuration: Spring Bean not resolved in the method
+* Analysis Configuration: Java class which call object via DLL - Please investigate
+* Analysis Configuration: Oracle Tables used for logs on materialized views or explain plan should not be analyzed
+* Analysis Configuration: Oracle Tables NOT used by the application, be sure those are part of the scope
+
+## What this extension contains?
+
+### In what situation should you install this extension?
 Only the CAST SME and CAST AI Administrators should install and run this kit.
-CAST AIP compatibility
+
+### CAST AIP compatibility
 This extension is compatible with:
 CAST AIP 7.3.6 to CAST AIP 8.2.x
-Supported DBMS servers
+### Supported DBMS servers
 Only on CSS 2.0
-Bug Fix List
-•	None so far
-Download and installation instructions
-Step 1: Restore the Gorgon database
+
+### Bug Fix List
+* None so far
+
+# Download and installation instructions
+## Step 1: Restore the Gorgon database
 Using ‘PGAdminIII’, select your Postgres database, and select ‘Restore’
  
  
 Please ’Restore’ the schema under the name (gorgon). You should have a gorgon schema after that. 
 If you don't want to import the schema there are Gorgon DB creation scripts (one to create the structure and the second one to populate the database).
  
-Step 2: Install the dblink package
+## Step 2: Install the dblink package
 In PGAdminIII, open a SQL and type:
 set search_path=public;
 Followed by:
 Select Gorgon.install_dblink();
-Step 3: Configure Gorgon to scan a specific server or group of servers having a Postgres instances
-In the SQL window
+
+## Step 3: Configure Gorgon to scan a specific server or group of servers having a Postgres instances
+## In the SQL window
 Type:
 set search_path=gorgon;
 The ‘servers’ table contains one row for each server that is to be scanned by Gorgon.  Applications on a specific server will be scanned by setting the ‘active’ column to ‘true’.  As a first step, you can either delete all of the rows in the server table or you can disable the scan for all servers in the table by running the SQL:
@@ -80,7 +86,7 @@ INSERT INTO servers (server_id, server_name, connection_string, active, last_com
 
 Be sure to put 1 in the active column, in front of the server(s) that you want to run Gorgon against.  All of the other rows should be at 0.
 
-Step 4: Running Gorgon against a specific server / application(s)
+## Step 4: Running Gorgon against a specific server / application(s)
 Note: All of the following commands are run in the Postgres SQL window and assume that the search path is setup as follows:
 set search_path=gorgon;
 Setup (activate / deactivate) the metrics for the Gorgon scan
@@ -111,7 +117,7 @@ For example, is the server ID was set to 999 and the application triple was ‘h
 select process_server_schema(999,'helloworld823%');
 
 
-Step 5: Reviewing the results
+## Step 5: Reviewing the results
 Then you have all the results in the table schema_metrics.
 Execution of the gathering process
 
