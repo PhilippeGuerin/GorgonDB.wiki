@@ -57,8 +57,8 @@ Only on CSS 2.0
 # Download and installation instructions
 ## Step 1: Restore the Gorgon database
 Using ‘PGAdminIII’, select your Postgres database, and select ‘Restore’
- 
- 
+![](GorgonDB/1.png)
+![](GorgonDB/2.png)
 Please ’Restore’ the schema under the name (gorgon). You should have a gorgon schema after that. 
 If you don't want to import the schema there are Gorgon DB creation scripts (one to create the structure and the second one to populate the database).
  
