@@ -138,13 +138,23 @@ select * from v_technology_used
 select * from v_check_analysisconfig
 
 select * from v_check_java_package_used ORDER BY 1
+
 Other options
+
 -- Activate a group of servers select activeServer ('%mainframe%');
+
 -- Clean up the database select cleanup();
+
 -- Deactivate all controls update metrics set active = false;
+
 -- Activate only control against Local Bases and Management Bases update metrics set active = true where metric_scope in ( 'L', 'M');
+
 -- Deactivate only control against Central Bases update metrics set active = false where metric_scope = 'C' ;
+
 -- Activate a specific control update metrics set active = false where metric_id = 350;
+
 -- Run the control on all servers select process_servers();
+
 -- Optional Level: Run the control on a dedicated server select process_server(11);
+
 Please see: Extension Link Installation (Note that this link does not work)
