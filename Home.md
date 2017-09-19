@@ -1,6 +1,8 @@
-Gorgon DB
+# Gorgon DB
 The goal of this tool is to gather technical information on the application under analysis in order to automate the review of the AIP analysis implementation. A full analysis and snapshot should be run once prior to running this tool on a specific application analysis configuration. The output of the tool is based on an extraction from MNGT, Central and Local schemas for any one or group of application ‘triples’. Scope of application analysis configuration review can be limited to: n CSS servers, 1 CSS server or 1 triplet. The output of the Gorgon Extension provides analysis configuration recommendations to obtain the best possible analysis results based on existing standard environment profiles as well as custom extensions.
-What is new in this kit?
+
+## What is new in this kit?
+
 Addition of a few controls:
 •	List of annotation
 •	Analysis Configuration: You should use the Extension JAX RS
